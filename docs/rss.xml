@@ -1,5 +1,97 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Tue, 24 Nov 2026 15:54:33 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>excel自定义函数的踩坑记录</title><link>https://pigrass.github.io/post/15.html</link><description>## 问题:
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Sun, 29 Nov 2026 15:54:01 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>AI改代码实践1: 给HeadProportionRuler插件新增其他身材指标</title><link>https://pigrass.github.io/post/16.html</link><description>&gt; 关联项目: HeadProportionRuler [https://booth.pm/zh-cn/items/8814467](https://booth.pm/zh-cn/items/8814467)
+&gt; 
+&gt; AI讨论记录: [https://yb.tencent.com/s/Z7ZDLRdCZp9z](https://yb.tencent.com/s/Z7ZDLRdCZp9z)
+
+## 起因:
+一直有在用shinano和chise两套avatar素体,腿长/身高两个都差不多,但是朋友还是能看得出身材的差异,所以我在想可能有其他因素.使用HeadProportionRuler(v1.0.1)测量了头身比,发现两者差异不大,于是询问AI
+
+## 过程:
+
+AI给到的建议是测量除了头身比以外的其他派生指标
+
+因为插件原作者的代码很清晰,非常适合扩展,所以需要做的就是增加其他的测量点(肩/胸/大腿根/膝盖/脚踝...),然后输出各个高度,经计算给出各个派生指标的比例
+
+```code
+DrawResultGroup('胴体・胸部', new[]
+{
+    Tuple.Create('胴体长(肩→大腿根)', $'{Torso:F3} m'),
+    Tuple.Create('首長(顎→肩)', $'{Neck:F3} m'),
+    Tuple.Create('胸高点Y', $'{bustPointY:F3} m'),
+    Tuple.Create('肩高Y', $'{shoulderY:F3} m'),
+    Tuple.Create('胸高点/身長', $'{BustHeightRatio:P2}'),
+    Tuple.Create('胸高点/肩高', $'{BustToShoulder:P2}'),
+    Tuple.Create('腿长/身長', $'{LegToHeight:P2}'),
+    Tuple.Create('胴体長/身長', $'{TorsoToHeight:P2}'),   // ← 新增
+});
+```
+测量完之后,如果以后想查看,那么就是需要将这次的记录存档下来.最近在学markdown,深以为这是一个非常规范又不失美观的格式,所以希望将测试的结果可以点一下按钮输出为markdown
+
+```ts
+private static string GenerateMarkdown(IEnumerable&lt;(string Name, string Value)&gt; metrics)
+{
+    var sb = new System.Text.StringBuilder();
+    sb.AppendLine('# BodyProportion 測定結果');
+    sb.AppendLine();
+    sb.AppendLine('| 項目 | 値 |');
+    sb.AppendLine('| --- | --- |');
+
+    foreach (var (name, value) in metrics)
+    {
+        // 表内パイプ文字をエスケープ
+        string escapedName = name.Replace('|', '\\|');
+        string escapedValue = value.Replace('|', '\\|');
+        sb.AppendLine($'| {escapedName} | {escapedValue} |');
+    }
+
+    return sb.ToString();
+}
+
+private static void CopyToClipboard(string text)
+{
+#if UNITY_EDITOR_WIN
+    EditorGUIUtility.systemCopyBuffer = text;
+#else
+    // Windows以外はGUIUtility経由で共通動作させる
+    GUIUtility.systemCopyBuffer = text;
+#endif
+}
+```
+这是最终成品版本的界面
+
+&lt;img width='876' height='875' alt='e3dac570b17ccdb99461781ac4eb1e79' src='https://github.com/user-attachments/assets/55e0b4f3-7f2d-4377-bbd9-0c1fae79f181' /&gt;
+
+这是markdown输出的身材数据
+
+
+| 項目 | 値 |
+| --- | --- |
+| 身長 | 1.218 m |
+| 頭の大きさ | 0.179 m |
+| 頭身 | 6.82 頭身 |
+| 足高(足裏→足首) | 0.100 m |
+| 下腿(足首→膝) | 0.251 m |
+| 大腿(膝→大腿根) | 0.197 m |
+| 腿长(足裏→大腿根) | 0.548 m |
+| 校验(足首→大腿根) | 0.448 m |
+| 膝位/腿长 | 64.06% |
+| 大腿/下腿 | 0.785 |
+| 胴体长(肩→大腿根) | 0.432 m |
+| 首長(顎→肩) | 0.059 m |
+| 胸高点Y | 0.847 m |
+| 肩高Y | 0.980 m |
+| 胸高点/身長 | 69.55% |
+| 胸高点/肩高 | 86.40% |
+| 腿长/身長 | 44.99% |
+| 胴体長/身長 | 35.50% |
+
+
+## 后续:
+跟原作者沟通,给到修改后的代码,提议将这个功能合并到原插件中.但因为自己不是程序员,很难判断代码中是否有别的错误,所以还需原作者review.
+
+最终,11月9日上线的2.0.0版本中,加上了头身比以外的其他测量点,但是功能是在付费版中.根据商品页的介绍,似乎利用了骨骼坐标来更准确的定位,而且增加了各个比例的参考范围,应该说比之前手动定位省心多了
+
+&lt;img width='1111' height='737' alt='33fc04125c95b9c7fc90e75e74db44ad' src='https://github.com/user-attachments/assets/2679ff61-f545-42b7-8f53-5e236c711440' /&gt;。</description><guid isPermaLink="true">https://pigrass.github.io/post/16.html</guid><pubDate>Sun, 29 Nov 2026 15:53:30 +0000</pubDate></item><item><title>excel自定义函数的踩坑记录</title><link>https://pigrass.github.io/post/15.html</link><description>## 问题:
 
 excel有2张sheet,'sheet1'和'配方'
 其中'配方'表的结构如下
