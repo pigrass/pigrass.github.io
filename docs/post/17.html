@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+    <link rel="icon" href="https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="## 问题
+
+excel通常只能处理 线性坐标轴 + 对数坐标轴.对于其他非线性坐标轴,我们一般需要去专业的数据处理软件中作图,比如origin
+以`Arrhenius equation`的`不定积分表达式`为例
+
+$$
+\ln k = -\frac{E_a}{R} *\frac{1}{T}+\ln A
+$$
+
+ln(k)与1/T可以线性拟合,这里的K是Kelvins温度
+在Origin里,使用自定义坐标轴功能,坐标轴Type选择`Custom Formula`,Direct Formula设置`1/(x+273)`,Inverse Formula设置`1/x-273`,即可将线性摄氏温度转为Kelvins温度倒数
+
+## excel中的设定
+
+excel中没有类似`Custom Formula`的功能,我们需要自建横轴摄氏温度与Kelvins温度倒数,并使用数据标签功能设定坐标轴标签
+以LOG10(k)~1/T的线性拟合为例
+
+- 定义摄氏温度的区间为100-300℃
+- 定义k的区间为100-30000
+- 定义坐标轴交点为(100,100)
+
+
+
+| 摄氏温度   | 1/T  | m     | LOG10(m) |  | 横轴 X   | 横轴 Y |  | 纵轴 X   | 纵轴 Y   |
+| ----- | ------------ | ------- | ---------- | -- | ---------- | -------- | -- | ---------- | ---------- |
+| 100 | 0.00268097 |   100 |        2 |  | 0.002681 |      2 |  | 0.002681 |        2 |
+| 110 | 0.00261097 |   200 |  2.30103 |  | 0.002611 |      2 |  | 0.002681 |  2.30103 |
+| 120 | 0.00254453 |   300 | 2.477121 |  | 0.002545 |      2 |  | 0.002681 | 2.477121 |
+| 130 | 0.00248139 |   400 |  2.60206 |  | 0.002481 |      2 |  | 0.002681 |  2.60206 |
+| 140 | 0.00242131 |   500 |  2.69897 |  | 0.002421 |      2 |  | 0.002681 |  2.69897 |
+| 150 | 0.00236407 |   600 | 2.778151 |  | 0.002364 |      2 |  | 0.002681 | 2.778151 |
+| 160 | 0.00230947 |   700 | 2.845098 |  | 0.002309 |      2 |  | 0.002681 | 2.845098 |
+| 170 | 0.00225734 |   800 |  2.90309 |  | 0.002257 |      2 |  | 0.002681 |  2.90309 |
+| 180 | 0.00220751 |   900 | 2.954243 |  | 0.002208 |      2 |  | 0.002681 | 2.954243 |
+| 190 | 0.00215983 |  1000 |        3 |  |  0.00216 |      2 |  | 0.002681 |        3 |
+| 200 | 0.00211416 |  2000 |  3.30103 |  | 0.002114 |      2 |  | 0.002681 |  3.30103 |
+| 210 | 0.00207039 |  3000 | 3.477121 |  |  0.00207 |      2 |  | 0.002681 | 3.477121 |
+| 220 |  0.0020284 |  4000 |  3.60206 |  | 0.002028 |      2 |  | 0.002681 |  3.60206 |
+| 230 | 0.00198807 |  5000 |  3.69897 |  | 0.001988 |      2 |  | 0.002681 |  3.69897 |
+| 240 | 0.00194932 |  6000 | 3.778151 |  | 0.001949 |      2 |  | 0.002681 | 3.778151 |
+| 250 | 0.00191205 |  7000 | 3.845098 |  | 0.001912 |      2 |  | 0.002681 | 3.845098 |
+| 260 | 0.00187617 |  8000 |  3.90309 |  | 0.001876 |      2 |  | 0.002681 |  3.90309 |
+| 270 | 0.00184162 |  9000 | 3.954243 |  | 0.001842 |      2 |  | 0.002681 | 3.954243 |
+| 280 | 0.00180832 | 10000 |        4 |  | 0.001808 |      2 |  | 0.002681 |        4 |
+| 290 |  0.0017762 | 20000 |  4.30103 |  | 0.001776 |      2 |  | 0.002681 |  4.30103 |
+| 300 |  0.0017452 | 30000 | 4.477121 |  | 0.001745 |      2 |  | 0.002681 | 4.477121 |
+
+- [ ] 分别计算1/T列和LOG10(m)
+- [ ] 写出横轴的各坐标点,X为各1/T,Y为LOG10(100)
+- [ ] 写出纵轴的各坐标的,X为1/(100+273),Y为各LOG10(m)
+- [ ] 插入图表-散点图
+- [ ] 新建数据系列'横轴',对应数据列为'横轴X'和'横轴Y'
+- [ ] 新建数据系列'纵轴',对应数据列为'纵轴X'和'纵轴Y'
+- [ ] 水平轴根据1/T列设置`最小值`和`最大值`,勾选`逆序刻度值`
+- [ ] 垂直轴根据LOG10(m)列设置`最小值`和`最大值`
+- [ ] 图表元素中取消勾选`网格线`和`坐标轴`
+- [ ] 选择数据系列'横轴',添加数据标签,设置数据标签格式
+  - [ ] 标签包括取消勾选`Y值`和`显示引导线`
+  - [ ] 标签包括勾选`单元格中的值`,选择'摄氏温度'列的数据
+- [ ] '纵轴'也按照上述同样的方式进行处理
+- [ ] 以`误差线`功能设置图表的自定义网格线,图表元素中勾选`误差线`
+  - [ ] 设置'横轴'X/Y误差线的`方向`,`末端样式`,`误差量`,使得图表生成垂直方向的网格线
+  - [ ] 设置'纵轴'X/Y误差线的`方向`,`末端样式`,`误差量`,使得图表生成水平方向的网格线
+  - [ ] 最后对图表进行美化,设置'横轴'和'纵轴'的标记样式等等
+
+<img width='1194' height='1003' alt='image' src='https://github.com/user-attachments/assets/b9425a32-b9fc-425b-bc2b-7bf4e0441300' />
+
+这样,我们就得到一个看起来像是非线性坐标轴的excel图表模板了,后续进行线性拟合时,只需将要拟合的 摄氏温度 和 m 分别转换为 1/T 和 LOG10(m),作为新数据系列加入图表即可
+
+。">
+<meta property="og:title" content="非线性坐标轴在excel中的实现">
+<meta property="og:description" content="## 问题
+
+excel通常只能处理 线性坐标轴 + 对数坐标轴.对于其他非线性坐标轴,我们一般需要去专业的数据处理软件中作图,比如origin
+以`Arrhenius equation`的`不定积分表达式`为例
+
+$$
+\ln k = -\frac{E_a}{R} *\frac{1}{T}+\ln A
+$$
+
+ln(k)与1/T可以线性拟合,这里的K是Kelvins温度
+在Origin里,使用自定义坐标轴功能,坐标轴Type选择`Custom Formula`,Direct Formula设置`1/(x+273)`,Inverse Formula设置`1/x-273`,即可将线性摄氏温度转为Kelvins温度倒数
+
+## excel中的设定
+
+excel中没有类似`Custom Formula`的功能,我们需要自建横轴摄氏温度与Kelvins温度倒数,并使用数据标签功能设定坐标轴标签
+以LOG10(k)~1/T的线性拟合为例
+
+- 定义摄氏温度的区间为100-300℃
+- 定义k的区间为100-30000
+- 定义坐标轴交点为(100,100)
+
+
+
+| 摄氏温度   | 1/T  | m     | LOG10(m) |  | 横轴 X   | 横轴 Y |  | 纵轴 X   | 纵轴 Y   |
+| ----- | ------------ | ------- | ---------- | -- | ---------- | -------- | -- | ---------- | ---------- |
+| 100 | 0.00268097 |   100 |        2 |  | 0.002681 |      2 |  | 0.002681 |        2 |
+| 110 | 0.00261097 |   200 |  2.30103 |  | 0.002611 |      2 |  | 0.002681 |  2.30103 |
+| 120 | 0.00254453 |   300 | 2.477121 |  | 0.002545 |      2 |  | 0.002681 | 2.477121 |
+| 130 | 0.00248139 |   400 |  2.60206 |  | 0.002481 |      2 |  | 0.002681 |  2.60206 |
+| 140 | 0.00242131 |   500 |  2.69897 |  | 0.002421 |      2 |  | 0.002681 |  2.69897 |
+| 150 | 0.00236407 |   600 | 2.778151 |  | 0.002364 |      2 |  | 0.002681 | 2.778151 |
+| 160 | 0.00230947 |   700 | 2.845098 |  | 0.002309 |      2 |  | 0.002681 | 2.845098 |
+| 170 | 0.00225734 |   800 |  2.90309 |  | 0.002257 |      2 |  | 0.002681 |  2.90309 |
+| 180 | 0.00220751 |   900 | 2.954243 |  | 0.002208 |      2 |  | 0.002681 | 2.954243 |
+| 190 | 0.00215983 |  1000 |        3 |  |  0.00216 |      2 |  | 0.002681 |        3 |
+| 200 | 0.00211416 |  2000 |  3.30103 |  | 0.002114 |      2 |  | 0.002681 |  3.30103 |
+| 210 | 0.00207039 |  3000 | 3.477121 |  |  0.00207 |      2 |  | 0.002681 | 3.477121 |
+| 220 |  0.0020284 |  4000 |  3.60206 |  | 0.002028 |      2 |  | 0.002681 |  3.60206 |
+| 230 | 0.00198807 |  5000 |  3.69897 |  | 0.001988 |      2 |  | 0.002681 |  3.69897 |
+| 240 | 0.00194932 |  6000 | 3.778151 |  | 0.001949 |      2 |  | 0.002681 | 3.778151 |
+| 250 | 0.00191205 |  7000 | 3.845098 |  | 0.001912 |      2 |  | 0.002681 | 3.845098 |
+| 260 | 0.00187617 |  8000 |  3.90309 |  | 0.001876 |      2 |  | 0.002681 |  3.90309 |
+| 270 | 0.00184162 |  9000 | 3.954243 |  | 0.001842 |      2 |  | 0.002681 | 3.954243 |
+| 280 | 0.00180832 | 10000 |        4 |  | 0.001808 |      2 |  | 0.002681 |        4 |
+| 290 |  0.0017762 | 20000 |  4.30103 |  | 0.001776 |      2 |  | 0.002681 |  4.30103 |
+| 300 |  0.0017452 | 30000 | 4.477121 |  | 0.001745 |      2 |  | 0.002681 | 4.477121 |
+
+- [ ] 分别计算1/T列和LOG10(m)
+- [ ] 写出横轴的各坐标点,X为各1/T,Y为LOG10(100)
+- [ ] 写出纵轴的各坐标的,X为1/(100+273),Y为各LOG10(m)
+- [ ] 插入图表-散点图
+- [ ] 新建数据系列'横轴',对应数据列为'横轴X'和'横轴Y'
+- [ ] 新建数据系列'纵轴',对应数据列为'纵轴X'和'纵轴Y'
+- [ ] 水平轴根据1/T列设置`最小值`和`最大值`,勾选`逆序刻度值`
+- [ ] 垂直轴根据LOG10(m)列设置`最小值`和`最大值`
+- [ ] 图表元素中取消勾选`网格线`和`坐标轴`
+- [ ] 选择数据系列'横轴',添加数据标签,设置数据标签格式
+  - [ ] 标签包括取消勾选`Y值`和`显示引导线`
+  - [ ] 标签包括勾选`单元格中的值`,选择'摄氏温度'列的数据
+- [ ] '纵轴'也按照上述同样的方式进行处理
+- [ ] 以`误差线`功能设置图表的自定义网格线,图表元素中勾选`误差线`
+  - [ ] 设置'横轴'X/Y误差线的`方向`,`末端样式`,`误差量`,使得图表生成垂直方向的网格线
+  - [ ] 设置'纵轴'X/Y误差线的`方向`,`末端样式`,`误差量`,使得图表生成水平方向的网格线
+  - [ ] 最后对图表进行美化,设置'横轴'和'纵轴'的标记样式等等
+
+<img width='1194' height='1003' alt='image' src='https://github.com/user-attachments/assets/b9425a32-b9fc-425b-bc2b-7bf4e0441300' />
+
+这样,我们就得到一个看起来像是非线性坐标轴的excel图表模板了,后续进行线性拟合时,只需将要拟合的 摄氏温度 和 m 分别转换为 1/T 和 LOG10(m),作为新数据系列加入图表即可
+
+。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pigrass.github.io/post/17.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png">
+<title>非线性坐标轴在excel中的实现</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">非线性坐标轴在excel中的实现</h1>
+<div class="title-right">
+    <a href="https://pigrass.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/pigrass/pigrass.github.io/issues/17" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h2>问题</h2>
+<p>excel通常只能处理 线性坐标轴 + 对数坐标轴.对于其他非线性坐标轴,我们一般需要去专业的数据处理软件中作图,比如origin<br>
+以<code class="notranslate">Arrhenius equation</code>的<code class="notranslate">不定积分表达式</code>为例</p>
+<p>$$
+\ln k = -\frac{E_a}{R} *\frac{1}{T}+\ln A
+$$</p>
+<p>ln(k)与1/T可以线性拟合,这里的K是Kelvins温度<br>
+在Origin里,使用自定义坐标轴功能,坐标轴Type选择<code class="notranslate">Custom Formula</code>,Direct Formula设置<code class="notranslate">1/(x+273)</code>,Inverse Formula设置<code class="notranslate">1/x-273</code>,即可将线性摄氏温度转为Kelvins温度倒数</p>
+<h2>excel中的设定</h2>
+<p>excel中没有类似<code class="notranslate">Custom Formula</code>的功能,我们需要自建横轴摄氏温度与Kelvins温度倒数,并使用数据标签功能设定坐标轴标签<br>
+以LOG10(k)~1/T的线性拟合为例</p>
+<ul>
+<li>定义摄氏温度的区间为100-300℃</li>
+<li>定义k的区间为100-30000</li>
+<li>定义坐标轴交点为(100,100)</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>摄氏温度</th>
+<th>1/T</th>
+<th>m</th>
+<th>LOG10(m)</th>
+<th></th>
+<th>横轴 X</th>
+<th>横轴 Y</th>
+<th></th>
+<th>纵轴 X</th>
+<th>纵轴 Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>0.00268097</td>
+<td>100</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2</td>
+</tr>
+<tr>
+<td>110</td>
+<td>0.00261097</td>
+<td>200</td>
+<td>2.30103</td>
+<td></td>
+<td>0.002611</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.30103</td>
+</tr>
+<tr>
+<td>120</td>
+<td>0.00254453</td>
+<td>300</td>
+<td>2.477121</td>
+<td></td>
+<td>0.002545</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.477121</td>
+</tr>
+<tr>
+<td>130</td>
+<td>0.00248139</td>
+<td>400</td>
+<td>2.60206</td>
+<td></td>
+<td>0.002481</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.60206</td>
+</tr>
+<tr>
+<td>140</td>
+<td>0.00242131</td>
+<td>500</td>
+<td>2.69897</td>
+<td></td>
+<td>0.002421</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.69897</td>
+</tr>
+<tr>
+<td>150</td>
+<td>0.00236407</td>
+<td>600</td>
+<td>2.778151</td>
+<td></td>
+<td>0.002364</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.778151</td>
+</tr>
+<tr>
+<td>160</td>
+<td>0.00230947</td>
+<td>700</td>
+<td>2.845098</td>
+<td></td>
+<td>0.002309</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.845098</td>
+</tr>
+<tr>
+<td>170</td>
+<td>0.00225734</td>
+<td>800</td>
+<td>2.90309</td>
+<td></td>
+<td>0.002257</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.90309</td>
+</tr>
+<tr>
+<td>180</td>
+<td>0.00220751</td>
+<td>900</td>
+<td>2.954243</td>
+<td></td>
+<td>0.002208</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>2.954243</td>
+</tr>
+<tr>
+<td>190</td>
+<td>0.00215983</td>
+<td>1000</td>
+<td>3</td>
+<td></td>
+<td>0.00216</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.00211416</td>
+<td>2000</td>
+<td>3.30103</td>
+<td></td>
+<td>0.002114</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.30103</td>
+</tr>
+<tr>
+<td>210</td>
+<td>0.00207039</td>
+<td>3000</td>
+<td>3.477121</td>
+<td></td>
+<td>0.00207</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.477121</td>
+</tr>
+<tr>
+<td>220</td>
+<td>0.0020284</td>
+<td>4000</td>
+<td>3.60206</td>
+<td></td>
+<td>0.002028</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.60206</td>
+</tr>
+<tr>
+<td>230</td>
+<td>0.00198807</td>
+<td>5000</td>
+<td>3.69897</td>
+<td></td>
+<td>0.001988</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.69897</td>
+</tr>
+<tr>
+<td>240</td>
+<td>0.00194932</td>
+<td>6000</td>
+<td>3.778151</td>
+<td></td>
+<td>0.001949</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.778151</td>
+</tr>
+<tr>
+<td>250</td>
+<td>0.00191205</td>
+<td>7000</td>
+<td>3.845098</td>
+<td></td>
+<td>0.001912</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.845098</td>
+</tr>
+<tr>
+<td>260</td>
+<td>0.00187617</td>
+<td>8000</td>
+<td>3.90309</td>
+<td></td>
+<td>0.001876</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.90309</td>
+</tr>
+<tr>
+<td>270</td>
+<td>0.00184162</td>
+<td>9000</td>
+<td>3.954243</td>
+<td></td>
+<td>0.001842</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>3.954243</td>
+</tr>
+<tr>
+<td>280</td>
+<td>0.00180832</td>
+<td>10000</td>
+<td>4</td>
+<td></td>
+<td>0.001808</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>4</td>
+</tr>
+<tr>
+<td>290</td>
+<td>0.0017762</td>
+<td>20000</td>
+<td>4.30103</td>
+<td></td>
+<td>0.001776</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>4.30103</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0.0017452</td>
+<td>30000</td>
+<td>4.477121</td>
+<td></td>
+<td>0.001745</td>
+<td>2</td>
+<td></td>
+<td>0.002681</td>
+<td>4.477121</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 分别计算1/T列和LOG10(m)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 写出横轴的各坐标点,X为各1/T,Y为LOG10(100)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 写出纵轴的各坐标的,X为1/(100+273),Y为各LOG10(m)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 插入图表-散点图</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 新建数据系列"横轴",对应数据列为"横轴X"和"横轴Y"</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 新建数据系列"纵轴",对应数据列为"纵轴X"和"纵轴Y"</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 水平轴根据1/T列设置<code class="notranslate">最小值</code>和<code class="notranslate">最大值</code>,勾选<code class="notranslate">逆序刻度值</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 垂直轴根据LOG10(m)列设置<code class="notranslate">最小值</code>和<code class="notranslate">最大值</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 图表元素中取消勾选<code class="notranslate">网格线</code>和<code class="notranslate">坐标轴</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 选择数据系列"横轴",添加数据标签,设置数据标签格式
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 标签包括取消勾选<code class="notranslate">Y值</code>和<code class="notranslate">显示引导线</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 标签包括勾选<code class="notranslate">单元格中的值</code>,选择"摄氏温度"列的数据</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> "纵轴"也按照上述同样的方式进行处理</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 以<code class="notranslate">误差线</code>功能设置图表的自定义网格线,图表元素中勾选<code class="notranslate">误差线</code>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 设置"横轴"X/Y误差线的<code class="notranslate">方向</code>,<code class="notranslate">末端样式</code>,<code class="notranslate">误差量</code>,使得图表生成垂直方向的网格线</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 设置"纵轴"X/Y误差线的<code class="notranslate">方向</code>,<code class="notranslate">末端样式</code>,<code class="notranslate">误差量</code>,使得图表生成水平方向的网格线</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 最后对图表进行美化,设置"横轴"和"纵轴"的标记样式等等</li>
+</ul>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/b9425a32-b9fc-425b-bc2b-7bf4e0441300"><img width="1194" height="1003" alt="image" src="https://github.com/user-attachments/assets/b9425a32-b9fc-425b-bc2b-7bf4e0441300" style="max-width: 100%; height: auto; max-height: 1003px;; aspect-ratio: 1194 / 1003; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<p>这样,我们就得到一个看起来像是非线性坐标轴的excel图表模板了,后续进行线性拟合时,只需将要拟合的 摄氏温度 和 m 分别转换为 1/T 和 LOG10(m),作为新数据系列加入图表即可</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://pigrass.github.io">pigrass的轻博客</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","pigrass/pigrass.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script><script>(function(){if(document.getElementById('gmeek-share-tw'))return;var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);var b=document.createElement('a');b.id='gmeek-share-tw';b.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;b.target='_blank';b.rel='noopener noreferrer';b.title='分享到 X / Twitter';b.innerHTML=`<svg width='18' height='18' viewBox='0 0 24 24' fill='#fff'><path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/></svg>`;b.style.cssText='display:inline-flex;width:32px;height:32px;border-radius:50%;background:#000;align-items:center;justify-content:center;vertical-align:middle;text-decoration:none;opacity:.85';b.onmouseenter=function(){b.style.opacity='1'};b.onmouseleave=function(){b.style.opacity='.85'};var p=document.getElementById('postBody');if(!p)return;var box=document.createElement('div');box.style.cssText='margin:28px 0 4px;padding-top:16px;border-top:1px solid rgba(140,140,140,.35);font-size:14px;line-height:32px';var lab=document.createElement('span');lab.textContent='分享到：';lab.style.marginRight='8px';box.appendChild(lab);box.appendChild(b);p.parentNode.insertBefore(box,p.nextSibling)})();</script><script>(function(){var KW=['graph','flowchart','sequenceDiagram','classDiagram','stateDiagram','erDiagram','gantt','pie','journey','gitGraph','mindmap','timeline','quadrantChart','sankey','xychart','block','packet','architecture','info','zenuml','requirementDiagram','c4Context','%%'];var CDS=['https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js','https://unpkg.com/mermaid@11/dist/mermaid.min.js'];var DBG={found:0,rendered:0,src:'',error:''};window.__gmeekMermaid=DBG;var BOXES=[];function looks(t){t=(t||'').trim();for(var i=0;i<KW.length;i++){if(t.indexOf(KW[i])===0)return true}return false}function collect(){var seen=[],out=[];function add(p,trusted){if(!p||seen.indexOf(p)>=0)return;if(p.hasAttribute&&p.hasAttribute('data-processed'))return;if(p.querySelector&&p.querySelector('svg'))return;if(!trusted&&!looks(p.textContent||''))return;seen.push(p);out.push(p)}var q=document.querySelectorAll('div[class*=highlight-source-mermaid] pre,pre[lang=mermaid],pre[data-lang=mermaid],pre>code[class*=mermaid],div[class*=mermaid]>pre');for(var i=0;i<q.length;i++){var n=q[i];add(n.tagName==='PRE'?n:n.closest('pre'),true)}var all=document.querySelectorAll('pre');for(var j=0;j<all.length;j++){add(all[j],false)}return out}function convert(list){return list.map(function(p){var txt=(p.querySelector('code')||p).textContent;var b=document.createElement('pre');b.className='mermaid';b.textContent=txt;var h=p.parentNode;if(h&&h.classList&&(h.classList.contains('highlight')||h.classList.contains('highlight-source-mermaid'))){h.replaceWith(b)}else{p.replaceWith(b)}return b})}function render(){if(!window.mermaid){DBG.error='引擎未就绪';console.error('[Gmeek Mermaid] 引擎未就绪',DBG);return}try{window.mermaid.initialize({startOnLoad:false,theme:'default'});var r=window.mermaid.run({nodes:BOXES});if(r&&r.then){r.then(function(){DBG.rendered=BOXES.length;console.log('[Gmeek Mermaid] 渲染完成',DBG)},function(e){DBG.error=String(e);console.error('[Gmeek Mermaid] 渲染失败',e)})}else{DBG.rendered=BOXES.length;console.log('[Gmeek Mermaid] 渲染完成',DBG)}}catch(e){DBG.error=String(e);console.error('[Gmeek Mermaid] 渲染异常',e)}}function load(i){if(i>=CDS.length){DBG.error='所有 CDN 均加载失败';console.error('[Gmeek Mermaid]',DBG.error,DBG);return}var s=document.createElement('script');s.src=CDS[i];DBG.src=CDS[i];s.onload=render;s.onerror=function(){load(i+1)};(document.head||document.documentElement).appendChild(s)}function go(){var list=collect();DBG.found=list.length;console.log('[Gmeek Mermaid] 命中代码块',list.length);if(!list.length){DBG.error='未找到 mermaid 代码块';console.warn('[Gmeek Mermaid]',DBG.error,DBG);return}BOXES=convert(list);if(window.mermaid){render()}else{load(0)}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go)}else{go()}})();</script><script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</html>
