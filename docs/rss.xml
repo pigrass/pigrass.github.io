@@ -1,5 +1,56 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Tue, 01 Dec 2026 11:00:53 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>非线性坐标轴在excel中的实现</title><link>https://pigrass.github.io/post/17.html</link><description>## 问题
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Wed, 02 Dec 2026 13:57:56 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>excel中空值单元格的作图</title><link>https://pigrass.github.io/post/18.html</link><description>## 问题
+
+这是一个简单的数据表
+
+- B列数据公式为`=IF(A列='','',A列*6)`
+- C列数据公式为`=IF(A列='','',5*A列+9)`
+- `B1:C5`是固定的作图区
+
+|   | A | B  | C  |
+| --- | --- | ---- | ---- |
+| 1 | 1 |  6 | 14 |
+| 2 | 2 | 12 | 19 |
+| 3 | 3 | 18 | 24 |
+| 4 | 4 | 24 | 29 |
+| 5 |   |    |    |
+
+绘制图表时发现,C列数据在纵轴上可以正常体现,但是B列数据在横轴上依次显示为1,2,3,4,与实际B列数值不符合
+
+&lt;img width='752' height='452' alt='28b1dbc19a4584b10deb454c3f7e53c4' src='https://github.com/user-attachments/assets/a3fafecc-f7b4-4123-81b7-5b753319b2bc' /&gt;
+
+
+## 解决方案
+
+本是为了表格好看用`''`处理空值,但是作图时会出错,B列C列公式应换用`NA()`函数处理空值,即:
+`=IF(A列='',NA(),A列*6)`
+`=IF(A列='',NA(),5*A列+9)`
+
+|   | A | B    | C    |
+| --- | --- | ------ | ------ |
+| 1 | 1 |    6 |   14 |
+| 2 | 2 |   12 |   19 |
+| 3 | 3 |   18 |   24 |
+| 4 | 4 |   24 |   29 |
+| 5 |   | #N/A | #N/A |
+
+此时作图显示正常
+
+&lt;img width='752' height='452' alt='d2fa86e4e41a441b0329ebf9dc577a90' src='https://github.com/user-attachments/assets/a77d07df-1e5c-40ee-8112-09e2e930e005' /&gt;
+
+&gt; 数据源中,`隐藏的单元格和空单元格`,空单元格显示为根据需求设置`空距`或`用直线连接数据点`( **不影响趋势线的计算** )
+
+对于显示`#N/A`的单元格,我们可以使用`条件格式`功能使其'看不见'
+
+- 选择作图区B1:C5,条件格式 - 新建规则
+- `只为包含以下内容的单元格设置格式`
+- 下拉菜单选择`错误`,格式中颜色改为`白色`
+
+## 后记
+
+### `NA()`函数的限制
+
+`'' `是 **'合法的空文本'** ，`NA() `是 **'错误状态'** 。</description><guid isPermaLink="true">https://pigrass.github.io/post/18.html</guid><pubDate>Wed, 02 Dec 2026 13:57:25 +0000</pubDate></item><item><title>非线性坐标轴在excel中的实现</title><link>https://pigrass.github.io/post/17.html</link><description>## 问题
 
 excel通常只能处理 线性坐标轴 + 对数坐标轴.对于其他非线性坐标轴,我们一般需要去专业的数据处理软件中作图,比如origin
 以`Arrhenius equation`的`不定积分表达式`为例

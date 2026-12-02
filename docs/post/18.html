@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+    <link rel="icon" href="https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="## 问题
+
+这是一个简单的数据表
+
+- B列数据公式为`=IF(A列='','',A列*6)`
+- C列数据公式为`=IF(A列='','',5*A列+9)`
+- `B1:C5`是固定的作图区
+
+|   | A | B  | C  |
+| --- | --- | ---- | ---- |
+| 1 | 1 |  6 | 14 |
+| 2 | 2 | 12 | 19 |
+| 3 | 3 | 18 | 24 |
+| 4 | 4 | 24 | 29 |
+| 5 |   |    |    |
+
+绘制图表时发现,C列数据在纵轴上可以正常体现,但是B列数据在横轴上依次显示为1,2,3,4,与实际B列数值不符合
+
+<img width='752' height='452' alt='28b1dbc19a4584b10deb454c3f7e53c4' src='https://github.com/user-attachments/assets/a3fafecc-f7b4-4123-81b7-5b753319b2bc' />
+
+
+## 解决方案
+
+本是为了表格好看用`''`处理空值,但是作图时会出错,B列C列公式应换用`NA()`函数处理空值,即:
+`=IF(A列='',NA(),A列*6)`
+`=IF(A列='',NA(),5*A列+9)`
+
+|   | A | B    | C    |
+| --- | --- | ------ | ------ |
+| 1 | 1 |    6 |   14 |
+| 2 | 2 |   12 |   19 |
+| 3 | 3 |   18 |   24 |
+| 4 | 4 |   24 |   29 |
+| 5 |   | #N/A | #N/A |
+
+此时作图显示正常
+
+<img width='752' height='452' alt='d2fa86e4e41a441b0329ebf9dc577a90' src='https://github.com/user-attachments/assets/a77d07df-1e5c-40ee-8112-09e2e930e005' />
+
+> 数据源中,`隐藏的单元格和空单元格`,空单元格显示为根据需求设置`空距`或`用直线连接数据点`( **不影响趋势线的计算** )
+
+对于显示`#N/A`的单元格,我们可以使用`条件格式`功能使其'看不见'
+
+- 选择作图区B1:C5,条件格式 - 新建规则
+- `只为包含以下内容的单元格设置格式`
+- 下拉菜单选择`错误`,格式中颜色改为`白色`
+
+## 后记
+
+### `NA()`函数的限制
+
+`'' `是 **'合法的空文本'** ，`NA() `是 **'错误状态'** 。">
+<meta property="og:title" content="excel中空值单元格的作图">
+<meta property="og:description" content="## 问题
+
+这是一个简单的数据表
+
+- B列数据公式为`=IF(A列='','',A列*6)`
+- C列数据公式为`=IF(A列='','',5*A列+9)`
+- `B1:C5`是固定的作图区
+
+|   | A | B  | C  |
+| --- | --- | ---- | ---- |
+| 1 | 1 |  6 | 14 |
+| 2 | 2 | 12 | 19 |
+| 3 | 3 | 18 | 24 |
+| 4 | 4 | 24 | 29 |
+| 5 |   |    |    |
+
+绘制图表时发现,C列数据在纵轴上可以正常体现,但是B列数据在横轴上依次显示为1,2,3,4,与实际B列数值不符合
+
+<img width='752' height='452' alt='28b1dbc19a4584b10deb454c3f7e53c4' src='https://github.com/user-attachments/assets/a3fafecc-f7b4-4123-81b7-5b753319b2bc' />
+
+
+## 解决方案
+
+本是为了表格好看用`''`处理空值,但是作图时会出错,B列C列公式应换用`NA()`函数处理空值,即:
+`=IF(A列='',NA(),A列*6)`
+`=IF(A列='',NA(),5*A列+9)`
+
+|   | A | B    | C    |
+| --- | --- | ------ | ------ |
+| 1 | 1 |    6 |   14 |
+| 2 | 2 |   12 |   19 |
+| 3 | 3 |   18 |   24 |
+| 4 | 4 |   24 |   29 |
+| 5 |   | #N/A | #N/A |
+
+此时作图显示正常
+
+<img width='752' height='452' alt='d2fa86e4e41a441b0329ebf9dc577a90' src='https://github.com/user-attachments/assets/a77d07df-1e5c-40ee-8112-09e2e930e005' />
+
+> 数据源中,`隐藏的单元格和空单元格`,空单元格显示为根据需求设置`空距`或`用直线连接数据点`( **不影响趋势线的计算** )
+
+对于显示`#N/A`的单元格,我们可以使用`条件格式`功能使其'看不见'
+
+- 选择作图区B1:C5,条件格式 - 新建规则
+- `只为包含以下内容的单元格设置格式`
+- 下拉菜单选择`错误`,格式中颜色改为`白色`
+
+## 后记
+
+### `NA()`函数的限制
+
+`'' `是 **'合法的空文本'** ，`NA() `是 **'错误状态'** 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pigrass.github.io/post/18.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png">
+<title>excel中空值单元格的作图</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">excel中空值单元格的作图</h1>
+<div class="title-right">
+    <a href="https://pigrass.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/pigrass/pigrass.github.io/issues/18" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h2>问题</h2>
+<p>这是一个简单的数据表</p>
+<ul>
+<li>B列数据公式为<code class="notranslate">=IF(A列="","",A列*6)</code></li>
+<li>C列数据公式为<code class="notranslate">=IF(A列="","",5*A列+9)</code></li>
+<li><code class="notranslate">B1:C5</code>是固定的作图区</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td>19</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>18</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>24</td>
+<td>29</td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>绘制图表时发现,C列数据在纵轴上可以正常体现,但是B列数据在横轴上依次显示为1,2,3,4,与实际B列数值不符合</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/a3fafecc-f7b4-4123-81b7-5b753319b2bc"><img width="752" height="452" alt="28b1dbc19a4584b10deb454c3f7e53c4" src="https://github.com/user-attachments/assets/a3fafecc-f7b4-4123-81b7-5b753319b2bc" style="max-width: 100%; height: auto; max-height: 452px;; aspect-ratio: 752 / 452; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<h2>解决方案</h2>
+<p>本是为了表格好看用<code class="notranslate">""</code>处理空值,但是作图时会出错,B列C列公式应换用<code class="notranslate">NA()</code>函数处理空值,即:<br>
+<code class="notranslate">=IF(A列="",NA(),A列*6)</code><br>
+<code class="notranslate">=IF(A列="",NA(),5*A列+9)</code></p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td>19</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>18</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>24</td>
+<td>29</td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td>#N/A</td>
+<td>#N/A</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>此时作图显示正常</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/a77d07df-1e5c-40ee-8112-09e2e930e005"><img width="752" height="452" alt="d2fa86e4e41a441b0329ebf9dc577a90" src="https://github.com/user-attachments/assets/a77d07df-1e5c-40ee-8112-09e2e930e005" style="max-width: 100%; height: auto; max-height: 452px;; aspect-ratio: 752 / 452; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<blockquote>
+<p>数据源中,<code class="notranslate">隐藏的单元格和空单元格</code>,空单元格显示为根据需求设置<code class="notranslate">空距</code>或<code class="notranslate">用直线连接数据点</code>( <strong>不影响趋势线的计算</strong> )</p>
+</blockquote>
+<p>对于显示<code class="notranslate">#N/A</code>的单元格,我们可以使用<code class="notranslate">条件格式</code>功能使其"看不见"</p>
+<ul>
+<li>选择作图区B1:C5,条件格式 - 新建规则</li>
+<li><code class="notranslate">只为包含以下内容的单元格设置格式</code></li>
+<li>下拉菜单选择<code class="notranslate">错误</code>,格式中颜色改为<code class="notranslate">白色</code></li>
+</ul>
+<h2>后记</h2>
+<h3><code class="notranslate">NA()</code>函数的限制</h3>
+<p><code class="notranslate">"" </code>是 <strong>"合法的空文本"</strong> ，<code class="notranslate">NA() </code>是 <strong>"错误状态"</strong> 。前者安静地混进计算链谁也不惊动，后者会沿途"传染"——这就是它全部限制的来源。</p>
+<h4>1. 下游公式会被污染</h4>
+<p>微软明确写了：引用含 <code class="notranslate">#N/A</code> 单元格的公式无法计算，会直接返回 <code class="notranslate">#N/A</code> 错误。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>写法</th>
+<th>B5 是 <code class="notranslate">""</code> 时</th>
+<th>B5 是 <code class="notranslate">NA()</code> 时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">=B5=""</code></td>
+<td><code class="notranslate">TRUE</code></td>
+<td><code class="notranslate">#N/A</code>（比较错误值会传播，不是 TRUE）</td>
+</tr>
+<tr>
+<td><code class="notranslate">=B5&amp;"K"</code></td>
+<td><code class="notranslate">"K"</code></td>
+<td><code class="notranslate">#N/A</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">=SUM(B1:B5)</code></td>
+<td>正常求和</td>
+<td><code class="notranslate">#N/A</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">=IF(B5="","",B5 * 2)</code></td>
+<td><code class="notranslate">""</code></td>
+<td><code class="notranslate">#N/A</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>也就是说，只要 B 列还被别的公式引用、求和、平均、拼接或拿去 VLOOKUP，那一串就会跟着变红。规避写法：</p>
+<pre lang="excel" class="notranslate"><code class="notranslate">=IF(ISNA(B5),"",BA)          ' 判断改用 ISNA，别用 =""
+=IFNA(B5,"")                 ' 2013+，只兜 #N/A，不掩盖别的错误
+=AGGREGATE(9,6,B1:B5)        ' 求和时忽略区域内的错误值
+</code></pre>
+<p><code class="notranslate">SUM</code>/<code class="notranslate">AVERAGE</code>/<code class="notranslate">SUBTOTAL</code> 都不忽略错误值；<code class="notranslate">AGGREGATE</code>的忽略选项才是正解。 反过来，<code class="notranslate">COUNT</code>、<code class="notranslate">COUNTA</code> 这类不参与运算的统计不受影响。</p>
+<h4>2. 外层 <code class="notranslate">IFERROR</code> 会把 <code class="notranslate">NA()</code> 吞掉 —— 图表问题原样复发</h4>
+<p><code class="notranslate">IFERROR</code> 明确覆盖 <code class="notranslate">#N/A</code>。 所以如果 B5 外面还有一层</p>
+<pre lang="excel" class="notranslate"><code class="notranslate">=IFERROR(你的公式, 0)     ' → 变 0，图表又掉到 0
+=IFERROR(你的公式, "")    ' → 变 ""，退回你最初的问题
+</code></pre>
+<p>改动在别处，症状却表现回 B5。建议全表搜一下 <code class="notranslate">IFERROR</code>，要么去掉，要么换成 <code class="notranslate">IFNA</code> 并让兜底值也返回 <code class="notranslate">NA()</code>。上一轮给你的 <code class="notranslate">=IF(A5="",NA(),IFERROR(A5*5,NA()))</code> 已经把兜底设成 <code class="notranslate">NA()</code> 了，别再被人从外面包一层。</p>
+<h4>3. 条件格式"仅对错误值"会误伤真错误</h4>
+<p>你现在的白字规则是把<strong>所有</strong>错误值都藏了——万一哪天 B5 真出了 <code class="notranslate">#DIV/0!</code> 或 <code class="notranslate">#REF!</code>，你也会看不见，等于把故障指示灯一起拔了。更精准的做法是改用「使用公式」规则：</p>
+<pre lang="excel" class="notranslate"><code class="notranslate">=ISNA(B5)
+</code></pre>
+<p>应用于 <code class="notranslate">B1:B5</code>，字体设白。只藏刻意的 <code class="notranslate">#N/A</code>，真错误照常显形。微软那篇讲隐藏错误值的文档里也提到，含错误值公式的单元格左上角会有绿色错误指示器，另有专门的隐藏办法。</p>
+<p>顺带两个操作差异：开始 → 查找和选择 → 定位条件 →「公式 / 错误」会把这些 <code class="notranslate">#N/A</code> 一起选中；批量 Delete 时连公式一起删（你前面就是这么清空的）。<code class="notranslate">""</code> 不会被这套机制盯上。</p>
+<h4>4. 图表侧：它和"真空白"走的不是同一套开关</h4>
+<p><code class="notranslate">NA()</code> 只是"默认不绘制"，并非 100% 等价于真空单元格。折线图、散点图、雷达图在「隐藏和空单元格」里，对空单元格和对 <code class="notranslate">#N/A</code> 是分开配置的——除了间隙/零值/连线，还有「将 <code class="notranslate">#N/A</code> 显示为空单元格」这类选项。 换台机器、换个版本、别人动了图表设置，你的"间隙"有可能变成连线或空点。微软老 KB 里也是把「用线条连接数据点」和「在数据区用 <code class="notranslate">NA()</code>」列成两种并列方案。</p>
+<p>跨软件也有差异：WPS 支持同样写法，但函数必须带括号写成 <code class="notranslate">NA()</code>，光写 <code class="notranslate">NA</code> 不识别；Google Sheets 里所有错误值都不是数值、折线一律留间隙，所以那边其实用 <code class="notranslate">""</code> 也不掉 0，<code class="notranslate">NA()</code> 不是必需。</p>
+<h4>5. 出了 Excel 之后，它是"错误"不是"空"</h4>
+<ul>
+<li>​<strong>Power Query / Power BI</strong>​：<code class="notranslate">#N/A</code> 导入后是单元格级 Error，且和 <code class="notranslate">#DIV/0!</code> 混在一起无法区分，得显式「替换错误」或「删除错误」。 <code class="notranslate">""</code> 则是普通的空文本，能直接参与类型转换。</li>
+<li>​<strong>数据透视表</strong>​：需要在「数据透视表选项 → 布局和格式 → 错误值显示」里设成空，否则错误会露出来。</li>
+<li>​<strong>导出 CSV / 交给别的系统</strong>​：一个读到的是空字符串，一个读到的是字面 <code class="notranslate">#N/A</code>，语义完全不同。</li>
+</ul>
+<h3><code class="notranslate">NA()</code>和<code class="notranslate">""</code>推荐的使用场景</h3>
+<p>图表数值系列 <strong>直接被系列引用的那一列</strong> → <code class="notranslate">NA()</code>；其余"想让它看起来没值"的地方 → <code class="notranslate">""</code> 或真空白。</p>
+<h4>1. <code class="notranslate">NA()</code> 只该出现在数据链末端</h4>
+<p>分类轴标签、图例文字、辅助计算列、还要被 <code class="notranslate">SUM</code>/引用/导入的列，都不该用 <code class="notranslate">NA()</code>——上一轮说的错误值传染会一路烧上去。微软老 KB 里那句"在图表数据范围的空白单元格中使用 NA 函数"，指的就是​<strong>系列值区域本身</strong>​。</p>
+<h4>2. <code class="notranslate">""</code> 也不是"真空"，它是"假空"</h4>
+<p>这是它最容易翻车的地方。同一个返回 <code class="notranslate">""</code> 的公式单元格，四种判断给出三个答案：<code class="notranslate">ISBLANK</code> 说 ​<strong>FALSE</strong>​（单元格里有公式），<code class="notranslate">COUNTA</code> 把它算作​<strong>非空</strong>​（官方明确包含空文本），<code class="notranslate">COUNTBLANK</code> 又把它算作​<strong>空</strong>​（官方备注：返回 <code class="notranslate">""</code> 的公式也计入）。 结果就是同一区域 <code class="notranslate">COUNTA + COUNTBLANK</code> 可能大于总格数。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>形态</th>
+<th>ISBLANK</th>
+<th>COUNTA</th>
+<th>定位条件 → 空值</th>
+<th>0</th>
+<th>图表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真空白（Delete）</td>
+<td>TRUE</td>
+<td>不计</td>
+<td>能选中​</td>
+<td>TRUE</td>
+<td>间隙</td>
+</tr>
+<tr>
+<td><code class="notranslate">""</code>（公式假空）</td>
+<td>FALSE</td>
+<td>计入</td>
+<td>选不中​</td>
+<td>FALSE</td>
+<td>按 0/空点绘制</td>
+</tr>
+<tr>
+<td><code class="notranslate">NA()</code></td>
+<td>FALSE</td>
+<td>计入</td>
+<td>选中为错误</td>
+<td><code class="notranslate">#N/A</code></td>
+<td>跳过</td>
+</tr>
+<tr>
+<td><code class="notranslate">0</code></td>
+<td>FALSE</td>
+<td>计入</td>
+<td>不选</td>
+<td>TRUE</td>
+<td>真实的零点</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>所以 <code class="notranslate">""</code> 的适用场景是​<strong>肉眼显示 + 计算链不报错</strong>​，不是"标准空值"。日常判断用 <code class="notranslate">A2=""</code> 最省心，<code class="notranslate">ISBLANK</code> 只在你要审计"这格到底有没有被填过"时才用。</p>
+<h4>3. 反直觉的一点：真空比 <code class="notranslate">""</code> 更容易被当成 0</h4>
+<p>真空单元格 <code class="notranslate">=A1=0</code> 返回 TRUE（可被当 0 参与运算），而公式 <code class="notranslate">""</code> 的 <code class="notranslate">ISTEXT</code> 是 TRUE、<code class="notranslate">=0</code> 是 FALSE。 也就是说 <code class="notranslate">""</code> 在普通公式里反而比真空更"硬"，不会悄悄混进算术；唯独<strong>图表</strong>把它当文本类空点处理，才掉了 0。<code class="notranslate">NA()</code> 只是补上了图表这一个特例，并不是全面优于 <code class="notranslate">""</code>。</p>
+<h4>4. 一张决策表</h4>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>这列的用途</th>
+<th>用什么</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接喂图表数值系列</td>
+<td><code class="notranslate">NA()</code></td>
+<td>唯一被默认跳过的标记</td>
+</tr>
+<tr>
+<td>报表展示、状态列、文本拼接</td>
+<td><code class="notranslate">""</code></td>
+<td>不传播错误，肉眼干净</td>
+</tr>
+<tr>
+<td>要被SUM/AVERAGE/查找引用</td>
+<td><code class="notranslate">""</code> 或真空</td>
+<td>别让<code class="notranslate">#N/A</code> 污染上游</td>
+</tr>
+<tr>
+<td>要统计"有几格真的没填"</td>
+<td>真空白</td>
+<td><code class="notranslate">""</code> 会让计数口径打架</td>
+</tr>
+<tr>
+<td>要出 Power Query / 透视表 / CSV</td>
+<td>真空白或<code class="notranslate">""</code></td>
+<td><code class="notranslate">#N/A</code> 会被当 Error</td>
+</tr>
+<tr>
+<td>零本身有业务含义（产量为 0）</td>
+<td><code class="notranslate">0</code></td>
+<td>别用任何"空"冒充</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>一句话记住：<strong>不是 <code class="notranslate">NA()</code> 比 <code class="notranslate">""</code> 更"空"，而是图表只认它这一种"别画我"的暗号；出了图表这个语境，那个暗号就变成会传染的错误值了。</strong></p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://pigrass.github.io">pigrass的轻博客</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","pigrass/pigrass.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script><script>(function(){if(document.getElementById('gmeek-share-tw'))return;var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);var b=document.createElement('a');b.id='gmeek-share-tw';b.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;b.target='_blank';b.rel='noopener noreferrer';b.title='分享到 X / Twitter';b.innerHTML=`<svg width='18' height='18' viewBox='0 0 24 24' fill='#fff'><path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/></svg>`;b.style.cssText='display:inline-flex;width:32px;height:32px;border-radius:50%;background:#000;align-items:center;justify-content:center;vertical-align:middle;text-decoration:none;opacity:.85';b.onmouseenter=function(){b.style.opacity='1'};b.onmouseleave=function(){b.style.opacity='.85'};var p=document.getElementById('postBody');if(!p)return;var box=document.createElement('div');box.style.cssText='margin:28px 0 4px;padding-top:16px;border-top:1px solid rgba(140,140,140,.35);font-size:14px;line-height:32px';var lab=document.createElement('span');lab.textContent='分享到：';lab.style.marginRight='8px';box.appendChild(lab);box.appendChild(b);p.parentNode.insertBefore(box,p.nextSibling)})();</script><script>(function(){var KW=['graph','flowchart','sequenceDiagram','classDiagram','stateDiagram','erDiagram','gantt','pie','journey','gitGraph','mindmap','timeline','quadrantChart','sankey','xychart','block','packet','architecture','info','zenuml','requirementDiagram','c4Context','%%'];var CDS=['https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js','https://unpkg.com/mermaid@11/dist/mermaid.min.js'];var DBG={found:0,rendered:0,src:'',error:''};window.__gmeekMermaid=DBG;var BOXES=[];function looks(t){t=(t||'').trim();for(var i=0;i<KW.length;i++){if(t.indexOf(KW[i])===0)return true}return false}function collect(){var seen=[],out=[];function add(p,trusted){if(!p||seen.indexOf(p)>=0)return;if(p.hasAttribute&&p.hasAttribute('data-processed'))return;if(p.querySelector&&p.querySelector('svg'))return;if(!trusted&&!looks(p.textContent||''))return;seen.push(p);out.push(p)}var q=document.querySelectorAll('div[class*=highlight-source-mermaid] pre,pre[lang=mermaid],pre[data-lang=mermaid],pre>code[class*=mermaid],div[class*=mermaid]>pre');for(var i=0;i<q.length;i++){var n=q[i];add(n.tagName==='PRE'?n:n.closest('pre'),true)}var all=document.querySelectorAll('pre');for(var j=0;j<all.length;j++){add(all[j],false)}return out}function convert(list){return list.map(function(p){var txt=(p.querySelector('code')||p).textContent;var b=document.createElement('pre');b.className='mermaid';b.textContent=txt;var h=p.parentNode;if(h&&h.classList&&(h.classList.contains('highlight')||h.classList.contains('highlight-source-mermaid'))){h.replaceWith(b)}else{p.replaceWith(b)}return b})}function render(){if(!window.mermaid){DBG.error='引擎未就绪';console.error('[Gmeek Mermaid] 引擎未就绪',DBG);return}try{window.mermaid.initialize({startOnLoad:false,theme:'default'});var r=window.mermaid.run({nodes:BOXES});if(r&&r.then){r.then(function(){DBG.rendered=BOXES.length;console.log('[Gmeek Mermaid] 渲染完成',DBG)},function(e){DBG.error=String(e);console.error('[Gmeek Mermaid] 渲染失败',e)})}else{DBG.rendered=BOXES.length;console.log('[Gmeek Mermaid] 渲染完成',DBG)}}catch(e){DBG.error=String(e);console.error('[Gmeek Mermaid] 渲染异常',e)}}function load(i){if(i>=CDS.length){DBG.error='所有 CDN 均加载失败';console.error('[Gmeek Mermaid]',DBG.error,DBG);return}var s=document.createElement('script');s.src=CDS[i];DBG.src=CDS[i];s.onload=render;s.onerror=function(){load(i+1)};(document.head||document.documentElement).appendChild(s)}function go(){var list=collect();DBG.found=list.length;console.log('[Gmeek Mermaid] 命中代码块',list.length);if(!list.length){DBG.error='未找到 mermaid 代码块';console.warn('[Gmeek Mermaid]',DBG.error,DBG);return}BOXES=convert(list);if(window.mermaid){render()}else{load(0)}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go)}else{go()}})();</script>
+
+</html>
