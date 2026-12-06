@@ -1,5 +1,48 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Sun, 06 Dec 2026 14:29:23 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>AI改代码实践2:修复avatarposelibrary旋转中心点</title><link>https://pigrass.github.io/post/19.html</link><description>&gt;关联项目: AvatarPoseLibrary [https://github.com/HhotateA/AvatarPoseLibrary](https://github.com/HhotateA/AvatarPoseLibrary)
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Sun, 06 Dec 2026 15:16:46 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>近期AI使用中的感想</title><link>https://pigrass.github.io/post/20.html</link><description>自己一般是使用腾讯的元宝AI,主要是登录比较方便
+
+工作相关的就是让AI帮我写复杂的excel函数或者vba代码,这样做成模板后可以提高效率,减少重复劳动
+
+vrchat是我的兴趣之一,有些不太明白又不想翻help的地方,就直接问AI,依靠它强大的知识储备,用三两句话给我答案
+
+整体用下来,会比搜索引擎和`csdn/百度文库这类不登陆就不能看全文之流`靠谱的多
+
+近期写的2篇AI修改unity插件代码的经历,对我来说,算是至今为止比较复杂的任务了
+
+使用AI的时候,有这么几个注意点:
+
+### 元宝AI也分等级
+
+元宝AI自带`hy4` `hy3` `deepseek` 3种模型,回答模式也分`快速回答` `深度思考` `专家模式`
+
+常规的手册类解答,一般是	`快速回答`即可
+
+复杂的vba代码和unity代码编程,`专家模式`才能给出靠谱的解决方案.`AI改代码实践2`的对话过程,因为AI最初给到的修改代码有bug,我切换为`专家模式`并最终解决
+
+### 可以看不懂代码,但得清楚知道自己想要什么
+
+从 `AI改代码实践2` 的记录中就可以看出,我并不懂那些代码的含义,AI最后给出的`BodyRotationPivotCurveBuilder.cs`有400多行代码,我完全没有能力review.最终能做出那份补丁,完全依赖于我清楚知道了原插件的问题在哪,并且把我想要实现的效果清楚的说给AI听
+
+这张漫画图可以清楚表达,AI在不同的人手里可以做出来什么
+
+&lt;img width='690' height='690' alt='image' src='https://github.com/user-attachments/assets/3642451e-85c6-4951-b7ce-9a19ed045266' /&gt;
+
+### AI也会出错,得学会自己测试
+
+AI写代码出bug是常有的事,尤其是不在`专家模式`下的AI.所幸,我现在应用的方向excel和unity都是很容易通过运行去检查错误的.当然,自己测试不一定能面面俱到,请求专业的人协助审核可以弥补自己的不足
+
+## 后记
+
+自己的本职工作是化学实验室,是实验科学,文献资料少,专利很多不公开或者以错误信息公开.跟excel和unity比,化学实验没有详细的help可以参考或者知识库, 化学实验的 方案设计 → 实验验证 → 循环 → 归纳总结 流程时间也远超AI聊天的那一个下午. 
+
+有想过把自己工作中的经历,一点点记录成知识库,方便以后同类问题调用.
+
+但现实很难: 没有足够的时间去设计正交实验,验证用的测试设备的可靠性也存疑. 
+
+结果就是今天得出的结论,明天就可能被推翻. 即使今天辛苦建起了知识库,明天也会被后来人评价为废纸,后来人又重建一套知识库.
+
+想太多只会给自己增加烦恼,不如把有限的精力奉献给有明确回报的地方.本职工作,只要问薪无愧就好了
+。</description><guid isPermaLink="true">https://pigrass.github.io/post/20.html</guid><pubDate>Sun, 06 Dec 2026 15:16:03 +0000</pubDate></item><item><title>AI改代码实践2:修复avatarposelibrary旋转中心点</title><link>https://pigrass.github.io/post/19.html</link><description>&gt;关联项目: AvatarPoseLibrary [https://github.com/HhotateA/AvatarPoseLibrary](https://github.com/HhotateA/AvatarPoseLibrary)
 &gt;关联项目: AvatarPoseLibrary(fork)版 [https://github.com/GeoXTen/AvatarPoseLibrary/](https://github.com/GeoXTen/AvatarPoseLibrary/) 
 &gt; issue: [https://github.com/HhotateA/AvatarPoseLibrary/issues/100](https://github.com/HhotateA/AvatarPoseLibrary/issues/100)
 &gt; AI讨论记录: [https://yb.tencent.com/s/CphvM75eeRnR](https://yb.tencent.com/s/CphvM75eeRnR)
