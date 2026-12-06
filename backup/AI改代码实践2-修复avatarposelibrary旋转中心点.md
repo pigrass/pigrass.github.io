@@ -58,3 +58,4 @@ AddLayers(controller, poseLibrary, ResolveConstraintBindingPath(avatarRoot));
 ## 后记
 
 从发现旋转中心点疑问,到最终解决,经历了 `RootT.y` → `Bake/Offset` → `看清静态支点` → `曲线跟随` 的过程,原本的改模工作,也被降阶为导入fork版插件即可.虽然自己不懂代码实现的原理,但是AI帮我理解了其中的关键点
+  
