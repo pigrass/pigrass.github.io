@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Fri, 25 Dec 2026 11:28:38 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>Carothers 法 与 Flory–Stockmayer 法 计算聚酯合成结束时大分子数的差异</title><link>https://pigrass.github.io/post/22.html</link><description>## 1/ 情景定义
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Fri, 25 Dec 2026 11:41:46 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>Carothers 法 与 Flory–Stockmayer 法 计算聚酯合成结束时大分子数的差异</title><link>https://pigrass.github.io/post/22.html</link><description>## 1/ 情景定义
 
- 1. 二元醇分子数 $$O_2$$, 三元醇分子数 $$O_3$$, 二元酸分子数 $$A_2$$, 三元酸分子数 $$A_3$$
+ 1. 二元醇分子数 $O_2$, 三元醇分子数 $O_3$, 二元酸分子数 $A_2$, 三元酸分子数 $A_3$
 
  2. 羟基过量
 
@@ -11,15 +11,15 @@
 
 |符号  |定义  |
 | --- | --- |
-|$$E_{OH}=2O_2+3O_3$$  |羟基官能团总数  |
-|$$E_A=2A_2+3A_3$$  |羧基官能团总数  |
-|羟基过量  |$$E_{OH}&gt;E_A$$，不过量侧 = 羧基​  |
-|$$r=E_A/E_{OH}&lt;1$$  |两类官能团数之比  |
-|$$N_0=O_2+O_3+A_2+A_3$$  |起始单体总分子数  |
-|$$p$$  |羧基（不过量侧）反应程度；羟基侧反应程度  $$=rp$$  |
-|$$B=E_A p$$  |成键数（每键消耗 1 COOH \+ 1 OH）  |
-|$$N_t=N_0-B=N_0-E_A p$$  |合成结束时大分子数  |
-|$$X_n=N_0/N_t=2/(2-fp)$$  |数均聚合度（单体分子数/大分子数口径）  |
+|$E_{OH}=2O_2+3O_3$  |羟基官能团总数  |
+|$E_A=2A_2+3A_3$  |羧基官能团总数  |
+|羟基过量  |$E_{OH}&gt;E_A$，不过量侧 = 羧基​  |
+|$r=E_A/E_{OH}&lt;1$  |两类官能团数之比  |
+|$N_0=O_2+O_3+A_2+A_3$  |起始单体总分子数  |
+|$p$  |羧基（不过量侧）反应程度；羟基侧反应程度  $=rp$  |
+|$B=E_A p$  |成键数（每键消耗 1 COOH \+ 1 OH）  |
+|$N_t=N_0-B=N_0-E_A p$  |合成结束时大分子数  |
+|$X_n=N_0/N_t=2/(2-fp)$  |数均聚合度（单体分子数/大分子数口径）  |
 
 ## 3/ 计算步骤
 
@@ -27,7 +27,7 @@
 
 |Carothers 法  |说明  |计算公式  |
 | --- | --- | --- |
-|Step 1　官能团计数，确认不过量侧  |算 $$E_{OH}$$、$$E_A$$，验证 $$E_{OH}&gt;E_A$$。</description><guid isPermaLink="true">https://pigrass.github.io/post/22.html</guid><pubDate>Fri, 25 Dec 2026 11:28:13 +0000</pubDate></item><item><title>QNAP QBittorrent NG：国内直连 GitHub 困难时的内核安装与代理实践</title><link>https://pigrass.github.io/post/21.html</link><description>&gt; **适用人群**：国内 QNAP NAS 用户，直连 GitHub 困难（DNS 超时 / TLS 握手失败 / 大文件下载中断）。</description><guid isPermaLink="true">https://pigrass.github.io/post/21.html</guid><pubDate>Sat, 19 Dec 2026 15:18:01 +0000</pubDate></item><item><title>近期AI使用中的感想</title><link>https://pigrass.github.io/post/20.html</link><description>自己一般是使用腾讯的元宝AI,主要是登录比较方便
+|Step 1　官能团计数，确认不过量侧  |算 $E_{OH}$、$E_A$，验证 $E_{OH}&gt;E_A$。</description><guid isPermaLink="true">https://pigrass.github.io/post/22.html</guid><pubDate>Fri, 25 Dec 2026 11:28:13 +0000</pubDate></item><item><title>QNAP QBittorrent NG：国内直连 GitHub 困难时的内核安装与代理实践</title><link>https://pigrass.github.io/post/21.html</link><description>&gt; **适用人群**：国内 QNAP NAS 用户，直连 GitHub 困难（DNS 超时 / TLS 握手失败 / 大文件下载中断）。</description><guid isPermaLink="true">https://pigrass.github.io/post/21.html</guid><pubDate>Sat, 19 Dec 2026 15:18:01 +0000</pubDate></item><item><title>近期AI使用中的感想</title><link>https://pigrass.github.io/post/20.html</link><description>自己一般是使用腾讯的元宝AI,主要是登录比较方便
 
 工作相关的就是让AI帮我写复杂的excel函数或者vba代码,这样做成模板后可以提高效率,减少重复劳动
 
