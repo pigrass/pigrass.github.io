@@ -251,6 +251,7 @@ $\frac{d[P_r]}{dt}=\tfrac12\sum_{i+j=r}k_{ij}[P_i][P_j]-[P_r]\sum_j k_{rj}[P_j]\
 4. 《单官能团物质的用量对体型缩聚凝胶点之影响》：借用 Flory 支化系数定义导出含单官能团体系的凝胶点下限式，附醇酸配方算例（前轮检索）
 
 **分布与直接平均量**
+
 5. Macosko C W, Miller D R. *A new derivation of average molecular weights of nonlinear polymers*, *Macromolecules 1976, 9(2):199–206*, doi 10.1021/ma60050a003
 6. *"In–out" recursive probability modeling of branched step-growth polymerizations*, Wiley：Af / AfBg / Af+Bg+Ch / 多分散 Af+Bg 的 Mw、凝胶点、溶胶-悬垂-弹性有效组分
 7. M. Gordon, *Good's theory of cascade processes applied to the statistics of polymer distributions*, **Proc. R. Soc. A 268(1333):240**：pgf 直接算分子量平均、凝胶点、溶胶分数；可处理脱水程度与伯/仲羟基速率差异；凝胶点为 s 阶行列式=0
@@ -263,6 +264,7 @@ $\frac{d[P_r]}{dt}=\tfrac12\sum_{i+j=r}k_{ij}[P_i][P_j]-[P_r]\sum_j k_{rj}[P_j]\
 
 
 **动力学与数值模拟**
+
 13. *Going Beyond the Carothers, Flory and Stockmayer Equation by Including Cyclization Reactions and Mobility Constraints*, PMC：matrix-based kMC，分子内反应显著改变链长分布与 $x_n$，CFS 渐近极限有偏
 14. *Kinetic Modeling of Thiol-Ene Reactions with Both Step and Chain Growth Aspects*：Smoluchowski 聚并型微分方程 + 矩方法求平均链长与凝胶点
 15. *Effect of dilution on branching and gelation...* (DLL 与 FS 模型) 与 *Influence of intramolecular crosslinking on gelation...*：稀释、环化、微凝胶对凝胶点转化率与时间的影响
@@ -270,7 +272,7 @@ $\frac{d[P_r]}{dt}=\tfrac12\sum_{i+j=r}k_{ij}[P_i][P_j]-[P_r]\sum_j k_{rj}[P_j]\
 17. 《多乙烯基单体自由基聚合的机理研究：Monte Carlo模拟》：F-S 理论两条基本假设、环化与空间限制导致的偏差
 18. 《2.7 体型缩聚和凝胶化》：Flory 统计法仅适用单一多官能团单体体系；气泡上升法测实测凝胶点
 
-（注：文档部分内容可能由 AI 生成）
+**（注：文档部分内容可能由 AI 生成）**
 
 <details><summary>引用 16 篇资料作为参考</summary>
 
