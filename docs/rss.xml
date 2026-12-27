@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Fri, 25 Dec 2026 11:51:16 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>Carothers 法 与 Flory–Stockmayer 法 计算聚酯合成结束时大分子数的差异</title><link>https://pigrass.github.io/post/22.html</link><description>## 1/ 情景定义
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>pigrass的轻博客</title><link>https://pigrass.github.io</link><description>日常唠叨</description><copyright>pigrass的轻博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://raw.githubusercontent.com/pigrass/pigrass.github.io/bcada41e2e0dfd929b69f443dbe667b903d5d88d/avatar.png</url><title>avatar</title><link>https://pigrass.github.io</link></image><lastBuildDate>Sun, 27 Dec 2026 11:05:07 +0000</lastBuildDate><managingEditor>pigrass的轻博客</managingEditor><ttl>60</ttl><webMaster>pigrass的轻博客</webMaster><item><title>周末借助AI搓了2个markdown小工具</title><link>https://pigrass.github.io/post/23.html</link><description>项目1： https://github.com/pigrass/Gmeek-Preview-for-Markdown
+项目2： https://github.com/pigrass/Markdown-Cell-Preview-in-Excel
+
+都是贴合自己日常制作的
+
+项目1是为了撰写gmeek博客发布前预览博文效果，提前发现gmeek生成博客时可能出现的错误，因为github issue的预览效果可能与实际gmeek渲染有差异，尤其是应对一些公式符号
+
+项目2是日常编写excel计算模板需要插入一些文献公式作为参考资料，直接截图粘贴不够优雅，图片的大小、文字的大小都很难统一，直接插入latex公式可读性太差，这个插件就是在excel的一个独立窗格渲染单元格或区域的markdown文字。</description><guid isPermaLink="true">https://pigrass.github.io/post/23.html</guid><pubDate>Sun, 27 Dec 2026 11:04:35 +0000</pubDate></item><item><title>Carothers 法 与 Flory–Stockmayer 法 计算聚酯合成结束时大分子数的差异</title><link>https://pigrass.github.io/post/22.html</link><description>## 1/ 情景定义
 
  1. 二元醇分子数 $O_2$, 三元醇分子数 $O_3$, 二元酸分子数 $A_2$, 三元酸分子数 $A_3$
 
